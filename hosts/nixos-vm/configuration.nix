@@ -20,6 +20,9 @@
     auto-optimise-store = true;
   };
 
+  # Allow standard dynamically-linked Linux binaries (e.g. agy) to run natively
+  programs.nix-ld.enable = true;
+
   # Timezone & locale
   time.timeZone = "America/Phoenix";
   i18n.defaultLocale = "en_US.UTF-8";
@@ -65,10 +68,19 @@
   services.openssh.enable = true;
   services.tailscale.enable = true;
 
+  # Zsh as default login shell
+  programs.zsh.enable = true;
+
+  # Fonts (Nerd Font for WezTerm + Starship glyphs)
+  fonts.packages = with pkgs; [
+    nerd-fonts.jetbrains-mono
+  ];
+
   # User account
   users.users.cisco = {
     isNormalUser = true;
     description = "cisco";
+    shell = pkgs.zsh;
     extraGroups = [ "networkmanager" "wheel" ];
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICK0uILwlU+S7AvIqakXonyKni9lN4T7wJq2tyPnfyKW cisco@wsl-ubuntu-firstmate"
@@ -87,17 +99,12 @@
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
-  # Programs & system packages
+  # Programs & lean system packages
   programs.firefox.enable = true;
 
   environment.systemPackages = with pkgs; [
     git
-    vim
-    neovim
     curl
-    wget
-    htop
-    tree
     ripgrep
     fd
     tailscale

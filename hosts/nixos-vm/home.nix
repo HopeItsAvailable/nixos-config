@@ -1,10 +1,20 @@
 { config, pkgs, inputs, ... }:
 
 {
+  imports = [
+    ../../modules/home-manager/zsh.nix
+    ../../modules/home-manager/starship.nix
+    ../../modules/home-manager/wezterm.nix
+    ../../modules/home-manager/herdr.nix
+  ];
+
   home.username = "cisco";
   home.homeDirectory = "/home/cisco";
 
-  # User-level packages
+  # Ensure ~/.local/bin (for herdr, agy, etc.) is on PATH
+  home.sessionPath = [ "$HOME/.local/bin" ];
+
+  # User-level CLI packages
   home.packages = with pkgs; [
     fzf
     bat
@@ -12,7 +22,7 @@
     jq
   ];
 
-  # Git configuration
+  # Git & GitHub CLI
   programs.git = {
     enable = true;
     settings = {
@@ -22,7 +32,12 @@
     };
   };
 
-  # Neovim
+  programs.gh = {
+    enable = true;
+    settings.git_protocol = "https";
+  };
+
+  # Neovim (aliases vi/vim -> nvim)
   programs.neovim = {
     enable = true;
     defaultEditor = true;
@@ -30,17 +45,7 @@
     vimAlias = true;
   };
 
-  # Bash with handy NixOS rebuild aliases
-  programs.bash = {
-    enable = true;
-    shellAliases = {
-      nrs = "sudo nixos-rebuild switch --flake ~/nixos-config#nixos-vm";
-      nrt = "sudo nixos-rebuild test --flake ~/nixos-config#nixos-vm";
-      nfu = "nix flake update --flake ~/nixos-config";
-    };
-  };
-
-  # Let Home Manager install and manage itself.
+  # Let Home Manager install and manage itself
   programs.home-manager.enable = true;
 
   # Do NOT change without checking Home Manager release notes
