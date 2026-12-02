@@ -61,8 +61,11 @@
     pulse.enable = true;
   };
 
-  # VMware Guest Tools (open-vm-tools: clipboard, auto-resize, drag-and-drop)
-  virtualisation.vmware.guest.enable = true;
+  # VMware Guest Tools (desktop build: clipboard, auto-resize, drag-and-drop)
+  virtualisation.vmware.guest = {
+    enable = true;
+    headless = false;
+  };
 
   # Remote access (OpenSSH + Tailscale)
   services.openssh.enable = true;
