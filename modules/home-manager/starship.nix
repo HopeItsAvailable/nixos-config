@@ -7,6 +7,7 @@
 
     settings = {
       add_newline = false;
+      scan_timeout = 100;
       format = "$directory$git_branch$git_status$python$cmd_duration$line_break$character";
 
       character = {

@@ -61,8 +61,8 @@
     pulse.enable = true;
   };
 
-  # VirtualBox Guest Additions
-  virtualisation.virtualbox.guest.enable = true;
+  # VMware Guest Tools (open-vm-tools: clipboard, auto-resize, drag-and-drop)
+  virtualisation.vmware.guest.enable = true;
 
   # Remote access (OpenSSH + Tailscale)
   services.openssh.enable = true;
